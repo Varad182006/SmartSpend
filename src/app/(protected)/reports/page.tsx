@@ -17,9 +17,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { CardVisual } from "@/components/card-visual";
+import { CardVisual } from "@/components/shared/CardVisual";
 import { useMonthlyReport } from "@/hooks/use-reports";
-import { formatINR } from "@/lib/constants";
+import { formatINR } from "@/lib/utils/formatting";
 import {
   PieChart,
   Pie,

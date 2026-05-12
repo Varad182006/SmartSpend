@@ -15,7 +15,7 @@ export function AnimatedCounter({
   value,
   suffix = "",
   prefix = "",
-  duration = 2,
+  duration = 3,
   className = "",
 }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);

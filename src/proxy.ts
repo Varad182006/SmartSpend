@@ -6,7 +6,8 @@ import { authConfig } from "@/lib/auth.config";
  * Route protection is handled via the `authorized` callback in auth.config.ts.
  * No PrismaAdapter or pg imports here — fully edge-safe.
  */
-export default NextAuth(authConfig).auth;
+export const proxy = NextAuth(authConfig).auth;
+export default proxy;
 
 export const config = {
   matcher: [
