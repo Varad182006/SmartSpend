@@ -20,10 +20,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { CardVisual } from "@/components/card-visual";
+import { CardVisual } from "@/components/shared/CardVisual";
 import { useRecommend } from "@/hooks/use-recommendations";
 import { useCards } from "@/hooks/use-cards";
-import { CARD_CATEGORIES, formatINR } from "@/lib/constants";
+import { CARD_CATEGORIES } from "@/lib/constants";
+import { formatINR } from "@/lib/utils/formatting";
 import { toast } from "sonner";
 
 export default function RecommendPage() {

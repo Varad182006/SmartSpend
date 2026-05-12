@@ -17,9 +17,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { CardVisual } from "@/components/card-visual";
+import { CardVisual } from "@/components/shared/CardVisual";
 import { useCards } from "@/hooks/use-cards";
-import { CARD_CATEGORIES, formatINR } from "@/lib/constants";
+import { CARD_CATEGORIES } from "@/lib/constants";
+import { formatINR } from "@/lib/utils/formatting";
 import type { SimulatorCardResult } from "@/types";
 import {
   BarChart,

@@ -26,7 +26,7 @@ import {
 } from "@/hooks/use-opportunities";
 import { usePusher } from "@/hooks/use-pusher";
 import { useQueryClient } from "@tanstack/react-query";
-import { formatINR } from "@/lib/constants";
+import { formatINR } from "@/lib/utils/formatting";
 
 const typeIcons: Record<string, typeof Trophy> = {
   milestone_near: Trophy,

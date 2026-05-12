@@ -16,9 +16,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { CardVisual } from "@/components/card-visual";
+import { CardVisual } from "@/components/shared/CardVisual";
 import { useCard } from "@/hooks/use-cards";
-import { formatINR } from "@/lib/constants";
 import type { SimulationResult } from "@/types";
 import Link from "next/link";
 import {
@@ -67,7 +66,7 @@ export default function CardDetailPage({ params }: { params: Promise<{ id: strin
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
         <p className="text-zinc-500">Card not found</p>
-        <Button  variant="outline" className="border-white/10 text-zinc-300">
+        <Button variant="outline" className="border-white/10 text-zinc-300">
           <Link href="/vault">← Back to Vault</Link>
         </Button>
       </div>

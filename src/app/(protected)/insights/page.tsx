@@ -19,7 +19,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useInsights, useGenerateInsights } from "@/hooks/use-insights";
-import { formatINR } from "@/lib/constants";
+import { formatINR } from "@/lib/utils/formatting";
 import {
   BarChart,
   Bar,

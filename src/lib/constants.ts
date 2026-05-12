@@ -22,20 +22,20 @@ export const INDIAN_BANKS = [
 ] as const;
 
 export const CARD_CATEGORIES = [
-  "Grocery",
   "Dining",
-  "Fuel",
   "Travel",
+  "Grocery",
+  "Healthcare",
+  "Entertainment",
   "Online Shopping",
   "Electronics",
   "Utilities",
-  "Entertainment",
-  "Healthcare",
   "Education",
   "Insurance",
   "Government",
   "Rent",
   "EMI",
+  "Fuel",
   "International",
   "Other",
 ] as const;
@@ -58,21 +58,10 @@ export const OPPORTUNITY_TYPES = [
 ] as const;
 
 export function getBankLogoUrl(domain: string): string {
-  return `https://logo.clearbit.com/${domain}`;
+  return `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
 }
 
-export function formatINR(amount: number): string {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
 
-export function formatPoints(points: number): string {
-  if (points >= 10000) return `${(points / 1000).toFixed(1)}K`;
-  return points.toLocaleString("en-IN");
-}
 
 // Bank color themes for card visuals
 export const BANK_COLORS: Record<string, { from: string; to: string; accent: string }> = {

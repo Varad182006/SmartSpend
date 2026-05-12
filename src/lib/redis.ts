@@ -34,30 +34,67 @@ export function createApiRateLimit() {
   });
 }
 
+// Global in-memory map for dev/fallback without Redis
+const globalStore = global as unknown as {
+  __memoryStore: Map<string, { value: string | number; expiresAt: number }>;
+};
+if (!globalStore.__memoryStore) {
+  globalStore.__memoryStore = new Map();
+}
+const memoryStore = globalStore.__memoryStore;
+
 // OTP helpers
 export async function storeOtp(key: string, otp: string, ttlSeconds = 300) {
-  if (!redis) return;
-  await redis.set(`otp:${key}`, otp, { ex: ttlSeconds });
-  await redis.set(`otp:attempts:${key}`, 0, { ex: ttlSeconds });
+  if (redis) {
+    await redis.set(`otp:${key}`, otp, { ex: ttlSeconds });
+    await redis.set(`otp:attempts:${key}`, 0, { ex: ttlSeconds });
+  } else {
+    const expiresAt = Date.now() + ttlSeconds * 1000;
+    memoryStore.set(`otp:${key}`, { value: otp, expiresAt });
+    memoryStore.set(`otp:attempts:${key}`, { value: 0, expiresAt });
+  }
 }
 
 export async function verifyOtp(key: string, otp: string): Promise<{ valid: boolean; error?: string }> {
-  if (!redis) return { valid: false, error: "Redis not configured" };
+  if (redis) {
+    const stored = await redis.get<string | number>(`otp:${key}`);
+    if (!stored) return { valid: false, error: "OTP expired or not found" };
 
-  const stored = await redis.get<string | number>(`otp:${key}`);
-  if (!stored) return { valid: false, error: "OTP expired or not found" };
+    const attempts = await redis.get<number>(`otp:attempts:${key}`) ?? 0;
+    if (attempts >= 3) return { valid: false, error: "Maximum attempts exceeded" };
 
-  const attempts = await redis.get<number>(`otp:attempts:${key}`) ?? 0;
-  if (attempts >= 3) return { valid: false, error: "Maximum attempts exceeded" };
+    if (String(stored) !== String(otp)) {
+      await redis.incr(`otp:attempts:${key}`);
+      return { valid: false, error: "Invalid OTP" };
+    }
 
-  if (String(stored) !== String(otp)) {
-    await redis.incr(`otp:attempts:${key}`);
-    return { valid: false, error: "Invalid OTP" };
+    // Clean up
+    await redis.del(`otp:${key}`, `otp:attempts:${key}`);
+    return { valid: true };
+  } else {
+    const storedEntry = memoryStore.get(`otp:${key}`);
+    if (!storedEntry || storedEntry.expiresAt < Date.now()) {
+      return { valid: false, error: "OTP expired or not found" };
+    }
+
+    const attemptsEntry = memoryStore.get(`otp:attempts:${key}`);
+    const attempts = (attemptsEntry?.value as number) || 0;
+
+    if (attempts >= 3) return { valid: false, error: "Maximum attempts exceeded" };
+
+    if (String(storedEntry.value) !== String(otp)) {
+      if (attemptsEntry) {
+        attemptsEntry.value = attempts + 1;
+      } else {
+        memoryStore.set(`otp:attempts:${key}`, { value: 1, expiresAt: storedEntry.expiresAt });
+      }
+      return { valid: false, error: "Invalid OTP" };
+    }
+
+    memoryStore.delete(`otp:${key}`);
+    memoryStore.delete(`otp:attempts:${key}`);
+    return { valid: true };
   }
-
-  // Clean up
-  await redis.del(`otp:${key}`, `otp:attempts:${key}`);
-  return { valid: true };
 }
 
 // Generic cache helper

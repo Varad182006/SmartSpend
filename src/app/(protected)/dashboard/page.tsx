@@ -16,8 +16,8 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { AnimatedCounter } from "@/components/animated-counter";
-import { ProgressRing } from "@/components/progress-ring";
+import { AnimatedCounter } from "@/components/shared/AnimatedCounter";
+import { ProgressRing } from "@/components/shared/ProgressRing";
 import {
   useStats,
   useSavingsTrend,
@@ -28,7 +28,7 @@ import {
 } from "@/hooks/use-dashboard";
 import { usePusher } from "@/hooks/use-pusher";
 import { useQueryClient } from "@tanstack/react-query";
-import { formatINR } from "@/lib/constants";
+import { formatINR } from "@/lib/utils/formatting";
 import {
   LineChart,
   Line,
